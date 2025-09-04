@@ -82,6 +82,24 @@ public class Player {
 
     public Player() {}
 
+   /* public Player(String playerId, String firstName, String lastName) {
+        this.playerId = playerId;
+        this.firstName = firstName;
+        this.lastName = lastName;
+    }*/
+
+    public Player(String playerId, String firstName) {
+        this.playerId = playerId;
+        this.firstName = firstName;
+    }
+
+    public Player(String playerId, String birthYear, String deathYear) {
+        this.playerId = playerId;
+        this.birthDay = birthYear;
+        this.deathDay = deathYear;
+    }
+
+
     public String getPlayerId() {
         return playerId;
     }

@@ -4,10 +4,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class PlayerServiceJavaApplication {
+public class BackendServiceExampleApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(PlayerServiceJavaApplication.class, args);
+        SpringApplication.run(BackendServiceExampleApplication.class, args);
     }
 
 }

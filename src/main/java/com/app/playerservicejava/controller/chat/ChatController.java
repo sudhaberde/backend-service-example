@@ -9,10 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
@@ -36,5 +33,11 @@ public class ChatController {
     public ResponseEntity<List<Model>> listModels() throws OllamaBaseException, IOException, URISyntaxException, InterruptedException {
         List<Model> models = chatClientService.listModels();
         return ResponseEntity.ok(models);
+    }
+
+    @GetMapping("/generate-nickname/{country}")
+    public ResponseEntity<String> getNickName(@PathVariable String country) throws OllamaBaseException, IOException, URISyntaxException, InterruptedException {
+        String nickname = chatClientService.generateNickName(country);
+        return ResponseEntity.ok(nickname);
     }
 }

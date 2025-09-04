@@ -41,4 +41,34 @@ public class ChatClientService {
         return response.getResponse();
     }
 
+    public String chat(String prompt) throws OllamaBaseException, IOException, InterruptedException {
+        String model = OllamaModelType.TINYLLAMA;
+
+        // https://ollama4j.github.io/ollama4j/intro
+        PromptBuilder promptBuilder =
+                new PromptBuilder()
+                        .addLine(prompt);
+
+        boolean raw = false;
+        OllamaResult response = ollamaAPI.generate(model, promptBuilder.build(), raw, new OptionsBuilder().build());
+        return response.getResponse();
+    }
+
+    public String generateNickName(String countryName) throws OllamaBaseException, IOException, URISyntaxException, InterruptedException {
+        String model = OllamaModelType.TINYLLAMA;
+        
+        PromptBuilder promptBuilder = new PromptBuilder()
+                .addLine("You are a creative nickname generator for sports players.")
+                .addLine("Generate a unique and catchy nickname for a player from " + countryName + ".")
+                .addLine("Consider the country's culture, famous landmarks, national sport, or notable characteristics.")
+                .addLine("The nickname should be 1-3 words and suitable for a sports player.")
+                .addLine("Examples: 'Thunder from Down Under' (Australia), 'The Viking' (Norway), 'El Matador' (Spain)")
+                .addLine("Only return the nickname, nothing else.");
+
+        boolean raw = false;
+        OllamaResult response = ollamaAPI.generate(model, promptBuilder.build(), raw, new OptionsBuilder().build());
+        return response.getResponse().trim();
+    }
+
+
 }
